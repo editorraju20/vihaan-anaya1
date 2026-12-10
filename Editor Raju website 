@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vihaan & Anaya - Royal Wedding Invitation</title>
+  <style>
+    :root {
+      --maroon: #781727;
+      --dark-maroon: #4a0d17;
+      --gold: #c99a3e;
+      --light-gold: #f3e1b6;
+      --cream: #fffaf3;
+      --blush: #fce8ec;
+      --text: #2c1810;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    /* ================= PURE CSS GATE OVERLAY ================= */
+    #gateOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      pointer-events: auto;
+      transition: visibility 1.2s ease;
+    }
+
+    #gateToggle:checked + #gateOverlay {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-door {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(160deg, #5e111e 0%, #8a1c2e 50%, #4a0d17 100%);
+      position: relative;
+      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .gate-left {
+      border-right: 3px solid var(--gold);
+      justify-content: flex-end;
+    }
+
+    .gate-right {
+      border-left: 3px solid var(--gold);
+      justify-content: flex-start;
+    }
+
+    #gateToggle:checked + #gateOverlay .gate-left {
+      transform: translateX(-102%);
+    }
+
+    #gateToggle:checked + #gateOverlay .gate-right {
+      transform: translateX(102%);
+    }
+
+    .gate-pattern {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(201, 154, 62, 0.45);
+      pointer-events: none;
+    }
+
+    .gate-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+      text-align: center;
+      width: 265px;
+      background: radial-gradient(circle, #681321 0%, #3d0911 100%);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(201, 154, 62, 0.3);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #gateToggle:checked + #gateOverlay .gate-center {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    .gate-sub {
+      color: var(--light-gold);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gate-names {
+      color: #fff;
+      font-size: 1.65rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .open-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #d4af37, #f3e1b6, #d4af37);
+      color: #3d0911;
+      padding: 11px 24px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* ================= MUSIC TOGGLE BUTTON ================= */
+    .music-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 900;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: var(--light-gold);
+      border: 2px solid var(--gold);
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .wrapper {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--cream);
+      box-shadow: 0 0 30px rgba(120, 23, 39, 0.12);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: linear-gradient(180deg, #fce8ec 0%, #fffaf3 100%);
+      text-align: center;
+      padding: 36px 20px 30px;
+      border-bottom: 2px solid var(--light-gold);
+      position: relative;
+    }
+
+    .mantra {
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .invite-line {
+      font-size: 0.85rem;
+      color: #6b4c3b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .couple-arch {
+      width: 220px;
+      height: 270px;
+      margin: 0 auto 18px;
+      border-radius: 115px 115px 16px 16px;
+      border: 3px solid var(--gold);
+      padding: 6px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(120, 23, 39, 0.15);
+    }
+
+    .couple-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 107px 107px 10px 10px;
+      display: block;
+    }
+
+    .couple-title {
+      font-size: 2.2rem;
+      color: var(--maroon);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .amp {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .parents-box {
+      font-size: 0.88rem;
+      color: #5c4033;
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      border: 1px dashed var(--gold);
+    }
+
+    /* ================= SECTION COMMON ================= */
+    section {
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9a6b21;
+      font-weight: 700;
+    }
+
+    .sec-title {
+      font-size: 1.55rem;
+      color: var(--maroon);
+      margin: 4px 0 16px;
+    }
+
+    /* ================= SCRATCH CARD ================= */
+    .scratch-section {
+      background: var(--blush);
+      border-top: 1px solid var(--light-gold);
+      border-bottom: 1px solid var(--light-gold);
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 280px;
+      height: 140px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(120, 23, 39, 0.14);
+    }
+
+    .date-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #fffdf8, #fce8ec);
+      padding: 10px;
+    }
+
+    .date-secret .big-date {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+
+    .date-secret .venue-short {
+      font-size: 0.85rem;
+      color: #5c4033;
+      margin-top: 4px;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .scratch-hint {
+      font-size: 0.82rem;
+      color: #781727;
+      font-weight: 600;
+    }
+
+    /* ================= COUNTDOWN ================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .time-box {
+      background: var(--maroon);
+      color: #fff;
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--light-gold);
+    }
+
+    .time-box small {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ================= EVENTS CARDS ================= */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .event-card {
+      background: #fff;
+      border: 1.5px solid var(--light-gold);
+      border-left: 5px solid var(--maroon);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .event-card h3 {
+      color: var(--maroon);
+      font-size: 1.15rem;
+    }
+
+    .dress-tag {
+      background: var(--blush);
+      color: var(--maroon);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .event-info {
+      font-size: 0.88rem;
+      color: #4a3525;
+      margin-bottom: 10px;
+    }
+
+    .map-btn {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* ================= GALLERY SLIDER ================= */
+    .gallery-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+    }
+
+    .gallery-item {
+      min-width: 240px;
+      height: 310px;
+      scroll-snap-align: center;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* ================= RSVP & BLESSINGS ================= */
+    .rsvp-box {
+      background: var(--blush);
+      border-top: 2px solid var(--light-gold);
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .wa-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 4px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+
+    .wishes-wall {
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .wish-item {
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      background: var(--dark-maroon);
+      color: var(--light-gold);
+      text-align: center;
+      padding: 20px 14px;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CHECKBOX TOGGLE FOR PURE CSS GATE -->
+  <input type="checkbox" id="gateToggle" style="display:none;" />
+
+  <!-- ROYAL GATE OVERLAY -->
+  <div id="gateOverlay">
+    <div class="gate-door gate-left">
+      <div class="gate-pattern"></div>
+    </div>
+    <div class="gate-door gate-right">
+      <div class="gate-pattern"></div>
+    </div>
+    <div class="gate-center">
+      <div class="gate-sub">Wedding Invitation</div>
+      <div class="gate-names serif">Vihaan &amp; Anaya</div>
+      <label for="gateToggle" class="open-btn" onclick="try{startMusic();}catch(e){}">Tap to Open</label>
+    </div>
+  </div>
+
+  <!-- FLOATING MUSIC BUTTON -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Music On/Off">🔇</button>
+
+  <div class="wrapper">
+
+    <!-- HERO SECTION (MAIN COUPLE PHOTO: 182827.jpg) -->
+    <div class="hero">
+      <div class="mantra">॥ श्री गणेशाय नमः ॥</div>
+      <div class="invite-line">Together with their families</div>
+
+      <div class="couple-arch">
+        <img src="182827.jpg" alt="Vihaan & Anaya" />
+      </div>
+
+      <h1 class="couple-title serif">Vihaan <span class="amp">&amp;</span> Anaya</h1>
+      <p style="font-size:0.9rem; color:#6b4c3b;">Request the honour of your presence at their wedding celebration</p>
+
+      <div class="parents-box">
+        <strong>Groom:</strong> S/o Smt. Sunita &amp; Shri Rajesh Sharma<br />
+        <strong>Bride:</strong> D/o Smt. Meera &amp; Shri Anil Verma
+      </div>
+    </div>
+
+    <!-- SCRATCH TO REVEAL DATE -->
+    <section class="scratch-section">
+      <div class="sec-tag">Save The Date</div>
+      <h2 class="sec-title serif">Scratch to Reveal Date</h2>
+
+      <div class="scratch-wrapper">
+        <div class="date-secret">
+          <div class="big-date serif">14 February 2027</div>
+          <div class="venue-short">Royal Heritage Palace, Jaipur</div>
+        </div>
+        <canvas id="scratchCanvas" width="280" height="140"></canvas>
+      </div>
+      <div class="scratch-hint" id="scratchStatus">👆 Ungli se gold card ko scratch karein</div>
+    </section>
+
+    <!-- COUNTDOWN TIMER -->
+    <section>
+      <div class="sec-tag">Counting Every Moment</div>
+      <h2 class="sec-title serif">Wedding Countdown</h2>
+      <div class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+      </div>
+    </section>
+
+    <!-- WEDDING FUNCTIONS & MAP -->
+    <section style="background:#fff; border-top:1px solid #f3e1b6;">
+      <div class="sec-tag">Celebrations</div>
+      <h2 class="sec-title serif">Wedding Events</h2>
+
+      <div class="events-list">
+        <div class="event-card">
+          <div class="event-top">
+            <h3>🌼 Haldi Ceremony</h3>
+            <span class="dress-tag">Dress: Yellow</span>
+          </div>
+          <div class="event-info">
+            <strong>Date:</strong> 13 Feb 2027 • 10:30 AM<br />
+            <strong>Venue:</strong> Poolside Lawn, Royal Heritage Palace
+          </div>
+          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
+        </div>
+
+        <div class="event-card">
+          <div class="event-top">
+            <h3>🎶 Mehendi &amp; Sangeet</h3>
+            <span class="dress-tag">Dress: Green / Festive</span>
+          </div>
+          <div class="event-info">
+            <strong>Date:</strong> 13 Feb 2027 • 07:00 PM<br />
+            <strong>Venue:</strong> Darbar Banquet Hall, Jaipur
+          </div>
+          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
+        </div>
+
+        <div class="event-card">
+          <div class="event-top">
+            <h3>💍 Royal Wedding &amp; Reception</h3>
+            <span class="dress-tag">Dress: Traditional Royal</span>
+          </div>
+          <div class="event-info">
+            <strong>Baraat:</strong> 14 Feb 2027 • 07:30 PM<br />
+            <strong>Venue:</strong> Grand Courtyard, Royal Heritage Palace
+          </div>
+          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUPLE PHOTO GALLERY (182826.jpg, 182825.jpg, 182824.jpg) -->
+    <section>
+      <div class="sec-tag">Sweet Memories</div>
+      <h2 class="sec-title serif">Our Moments</h2>
+      <div class="gallery-scroll">
+        <div class="gallery-item">
+          <img src="182826.jpg" alt="Wedding Moment 1" />
+        </div>
+        <div class="gallery-item">
+          <img src="182825.jpg" alt="Wedding Moment 2" />
+        </div>
+        <div class="gallery-item">
+          <img src="182824.jpg" alt="Wedding Moment 3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & BLESSINGS -->
+    <section class="rsvp-box">
+      <div class="sec-tag">Be Our Guest</div>
+      <h2 class="sec-title serif">RSVP &amp; Blessings</h2>
+
+      <form class="rsvp-form" onsubmit="sendWhatsAppRSVP(event)">
+        <input type="text" id="guestName" placeholder="Aapka Shubh Naam *" required />
+        <select id="guestCount">
+          <option value="1 Person">1 Guest</option>
+          <option value="2 Persons" selected>2 Guests</option>
+          <option value="3 Persons">3 Guests</option>
+          <option value="4+ Family">4+ Family Members</option>
+        </select>
+        <select id="attendStatus">
+          <option value="Zaroor Aayenge">🎉 Shaadi me Zaroor Aayenge</option>
+          <option value="Dil se Shubhkamnayein">💐 Dil se Shubhkamnayein</option>
+        </select>
+        <textarea id="blessingMsg" rows="3" placeholder="Dulha-Dulhan ke liye apna aashirwad ya message likhein..."></textarea>
+        <button type="submit" class="wa-btn">📲 Send RSVP on WhatsApp</button>
+      </form>
+
+      <div class="wishes-wall" id="wishesWall">
+        <div class="wish-item">
+          <strong>Sharma &amp; Verma Family:</strong> Aap sabhi ka sneh aur aashirwad hamare liye sabse bada uphaar hai. 🙏
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      With Love — Vihaan &amp; Anaya<br />
+      <small style="opacity:0.75;">Digital Invite Designed by AI IMAGES GENERATOR RG</small>
+    </footer>
+
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.4);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+      let idx = 0;
+      playSoftNote(notes[idx]);
+      musicInterval = setInterval(() => {
+        idx = (idx + 1) % notes.length;
+        playSoftNote(notes[idx]);
+      }, 900);
+      isPlaying = true;
+      document.getElementById('musicBtn').innerText = '🔊';
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        clearInterval(musicInterval);
+        isPlaying = false;
+        document.getElementById('musicBtn').innerText = '🔇';
+      } else {
+        startMusic();
+      }
+    }
+
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let revealed = false;
+
+    function initScratch() {
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c99a3e');
+      grad.addColorStop(0.5, '#f3e1b6');
+      grad.addColorStop(1, '#b8862d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#5e111e';
+      ctx.font = 'bold 16px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ SCRATCH HERE ✨', canvas.width / 2, 66);
+      ctx.font = '12px Arial, sans-serif';
+      ctx.fillText('Wedding Date Dekhne Ke Liye', canvas.width / 2, 90);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function scratch(e) {
+      if (!isDrawing || revealed) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPos(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      checkReveal();
+    }
+
+    function checkReveal() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] === 0) cleared++;
+      }
+      if (cleared / (data.length / 16) > 0.42) {
+        revealed = true;
+        canvas.style.transition = 'opacity 0.5s';
+        canvas.style.opacity = '0';
+        setTimeout(() => canvas.remove(), 500);
+        document.getElementById('scratchStatus').innerText = '🎉 Save the Date: 14 February 2027!';
+      }
+    }
+
+    canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+    canvas.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', scratch, { passive: false });
+    initScratch();
+
+    const weddingDate = new Date('February 14, 2027 19:30:00').getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+      if (diff <= 0) return;
+      document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('mins').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('secs').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+
+    function sendWhatsAppRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value;
+      const status = document.getElementById('attendStatus').value;
+      const msg = document.getElementById('blessingMsg').value.trim();
+
+      if (msg) {
+        const wall = document.getElementById('wishesWall');
+        const div = document.createElement('div');
+        div.className = 'wish-item';
+        div.innerHTML = `<strong>${name}:</strong> ${msg}`;
+        wall.prepend(div);
+      }
+
+      const hostPhone = '919876543210';
+      const text = `Namaste! Wedding RSVP:%0A*Name:* ${name}%0A*Guests:* ${count}%0A*Status:* ${status}%0A*Blessings:* ${msg || 'Heartiest Congratulations!'}`;
+      window.open(`https://wa.me/${hostPhone}?text=${text}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
