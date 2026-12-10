@@ -7,12 +7,13 @@
   <style>
     :root {
       --maroon: #781727;
-      --dark-maroon: #4a0d17;
+      --dark-maroon: #450b15;
       --gold: #c99a3e;
-      --light-gold: #f3e1b6;
-      --cream: #fffaf3;
-      --blush: #fce8ec;
-      --text: #2c1810;
+      --light-gold: #f5e4bc;
+      --cream: #fbf5ee;
+      --card-bg: #fffdf9;
+      --blush: #f8e4e8;
+      --text: #3a1f16;
     }
 
     * {
@@ -21,29 +22,87 @@
       padding: 0;
     }
 
-    body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background-color: var(--cream);
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.6;
+    html {
+      scroll-behavior: smooth;
     }
 
-    h1, h2, h3, .serif {
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f3eae0;
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .serif {
       font-family: Georgia, 'Times New Roman', serif;
     }
 
-    /* ================= PURE CSS GATE OVERLAY ================= */
+    /* ================= FLOWER PETALS LAYER ================= */
+    #petalLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9600;
+      overflow: hidden;
+    }
+
+    .flower-petal {
+      position: absolute;
+      top: -35px;
+      border-radius: 150% 0 150% 0;
+      opacity: 0.92;
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.95; }
+      50% { transform: translate3d(var(--sway, 35px), 52vh, 0) rotate(190deg); }
+      100% { transform: translate3d(calc(var(--sway, 35px) * -0.7), 108vh, 0) rotate(380deg); opacity: 0; }
+    }
+
+    /* ================= SPINNING VINYL MUSIC DISC ================= */
+    .vinyl-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 900;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c99a3e 0%, #c99a3e 22%, #1c1917 24%, #292524 65%, #0c0a09 100%);
+      color: #fff;
+      border: 2px solid var(--gold);
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-btn.spinning {
+      animation: spinDisc 4s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= ROYAL RIBBON & GOLDEN GATE OVERLAY ================= */
     #gateOverlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
       display: flex;
-      pointer-events: auto;
-      transition: visibility 1.2s ease;
+      overflow: hidden;
+      transition: visibility 1.4s ease, opacity 0.6s ease 0.9s;
     }
 
-    #gateToggle:checked + #gateOverlay {
+    #gateOverlay.opened {
+      opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
@@ -51,345 +110,365 @@
     .gate-door {
       width: 50%;
       height: 100%;
-      background: linear-gradient(160deg, #5e111e 0%, #8a1c2e 50%, #4a0d17 100%);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.25), transparent 65%),
+        repeating-linear-gradient(90deg, #5c101d 0px, #781727 18px, #4d0c17 36px);
       position: relative;
-      transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1) 0.25s;
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.65);
     }
 
     .gate-left {
-      border-right: 3px solid var(--gold);
-      justify-content: flex-end;
+      border-right: 3px solid #e6c26b;
     }
 
     .gate-right {
-      border-left: 3px solid var(--gold);
-      justify-content: flex-start;
+      border-left: 3px solid #e6c26b;
     }
 
-    #gateToggle:checked + #gateOverlay .gate-left {
-      transform: translateX(-102%);
+    #gateOverlay.opened .gate-left {
+      transform: translateX(-104%);
     }
 
-    #gateToggle:checked + #gateOverlay .gate-right {
-      transform: translateX(102%);
+    #gateOverlay.opened .gate-right {
+      transform: translateX(104%);
     }
 
-    .gate-pattern {
+    .gate-grill {
       position: absolute;
-      inset: 14px;
-      border: 1.5px solid rgba(201, 154, 62, 0.45);
-      pointer-events: none;
+      inset: 16px;
+      border: 2px solid rgba(230, 194, 107, 0.6);
+      border-radius: 8px;
+      background-image: radial-gradient(rgba(230, 194, 107, 0.28) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
     }
 
-    .gate-center {
+    /* Floral Garland Top */
+    .gate-flowers {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      padding: 10px 4px;
+      background: linear-gradient(180deg, rgba(45, 7, 13, 0.85), transparent);
+      z-index: 10001;
+      transition: opacity 0.5s ease;
+    }
+
+    #gateOverlay.opened .gate-flowers {
+      opacity: 0;
+    }
+
+    /* Pink Silk Ribbon & Bow */
+    .ribbon-band {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 26px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #f9c5d1 0%, #ee9ca7 50%, #d97b8a 100%);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+      z-index: 10001;
+      transition: transform 0.6s ease, opacity 0.5s ease;
+    }
+
+    #gateOverlay.opened .ribbon-band {
+      transform: translateY(-50%) scaleX(0);
+      opacity: 0;
+    }
+
+    .ribbon-center {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 10000;
+      z-index: 10002;
       text-align: center;
-      width: 265px;
-      background: radial-gradient(circle, #681321 0%, #3d0911 100%);
-      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    #gateOverlay.opened .ribbon-center {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+
+    .bow-circle {
+      width: 145px;
+      height: 145px;
       border-radius: 50%;
-      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle, #ffe4ec 0%, #f4a7b9 65%, #d6768c 100%);
+      border: 3px solid #fff5f7;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(244, 167, 185, 0.28);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(201, 154, 62, 0.3);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      padding: 12px;
+      animation: pulseBow 1.8s infinite;
     }
 
-    #gateToggle:checked + #gateOverlay .gate-center {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.8);
-    }
-
-    .gate-sub {
-      color: var(--light-gold);
-      font-size: 0.78rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .gate-names {
-      color: #fff;
-      font-size: 1.65rem;
-      font-weight: bold;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    }
-
-    .open-btn {
-      display: inline-block;
-      background: linear-gradient(90deg, #d4af37, #f3e1b6, #d4af37);
-      color: #3d0911;
-      padding: 11px 24px;
-      border-radius: 25px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      user-select: none;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
+    @keyframes pulseBow {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.06); }
     }
 
-    /* ================= FLOWER PETAL SHOWER ANIMATION ================= */
-    #petalLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9500;
-      overflow: hidden;
+    .bow-circle span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #5c101d;
+      text-transform: uppercase;
     }
 
-    .flower-petal {
-      position: absolute;
-      top: -40px;
-      border-radius: 150% 0 150% 0;
-      opacity: 0.92;
-      box-shadow: 0 2px 6px rgba(120, 23, 39, 0.2);
-      animation: petalFall linear forwards;
+    .bow-circle strong {
+      font-size: 0.95rem;
+      color: #450b15;
+      margin-top: 3px;
+      letter-spacing: 1px;
     }
 
-    @keyframes petalFall {
-      0% {
-        transform: translate3d(0, -5vh, 0) rotate(0deg) rotateY(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.95;
-      }
-      50% {
-        transform: translate3d(var(--sway, 35px), 52vh, 0) rotate(190deg) rotateY(180deg);
-      }
-      90% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate3d(calc(var(--sway, 35px) * -0.7), 108vh, 0) rotate(380deg) rotateY(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* ================= MUSIC TOGGLE BUTTON ================= */
-    .music-btn {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 900;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--maroon);
-      color: var(--light-gold);
-      border: 2px solid var(--gold);
-      font-size: 1.15rem;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ================= MAIN CONTAINER ================= */
+    /* ================= MAIN WRAPPER ================= */
     .wrapper {
-      max-width: 540px;
+      max-width: 480px;
       margin: 0 auto;
       background: var(--cream);
-      box-shadow: 0 0 30px rgba(120, 23, 39, 0.12);
-    }
-
-    /* ================= HERO SECTION & IMAGE ANIMATIONS ================= */
-    .hero {
-      background: linear-gradient(180deg, #fce8ec 0%, #fffaf3 100%);
-      text-align: center;
-      padding: 36px 20px 30px;
-      border-bottom: 2px solid var(--light-gold);
-      position: relative;
-    }
-
-    .mantra {
-      color: var(--maroon);
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .invite-line {
-      font-size: 0.85rem;
-      color: #6b4c3b;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .couple-arch {
-      width: 225px;
-      height: 275px;
-      margin: 0 auto 18px;
-      border-radius: 115px 115px 16px 16px;
-      border: 3px solid var(--gold);
-      padding: 6px;
-      background: #fff;
-      position: relative;
+      box-shadow: 0 0 35px rgba(69, 11, 21, 0.16);
       overflow: hidden;
+    }
+
+    /* ================= MOONLIT ROYAL PALACE HERO ================= */
+    .palace-hero {
+      position: relative;
+      min-height: 92vh;
+      background: radial-gradient(circle at 50% 24%, #2c4c7e 0%, #162644 48%, #0b1324 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 44px 20px 34px;
+      overflow: hidden;
+    }
+
+    .stars-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 15%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 78% 12%, #f5e4bc, transparent),
+        radial-gradient(2px 2px at 85% 32%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 14% 38%, #f5e4bc, transparent),
+        radial-gradient(2px 2px at 62% 20%, #fff, transparent);
+      opacity: 0.85;
+    }
+
+    .full-moon {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf7 0%, #f7e6b7 60%, #d4af37 100%);
+      box-shadow: 0 0 45px rgba(247, 230, 183, 0.75), 0 0 90px rgba(212, 175, 55, 0.4);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      animation: moonFloat 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes moonFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7px); }
+    }
+
+    .hero-names-box {
+      position: relative;
+      z-index: 3;
+      margin-top: -12px;
+    }
+
+    .hero-names-box h1 {
+      font-size: 2.7rem;
+      font-weight: normal;
+      font-style: italic;
+      color: #fff8e7;
+      line-height: 1.12;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-weds {
+      display: block;
+      font-size: 0.85rem;
+      font-style: normal;
+      letter-spacing: 5px;
+      color: #f3d078;
+      margin: 6px 0;
+      text-transform: uppercase;
+    }
+
+    .palace-arch-photo {
+      width: 210px;
+      height: 255px;
+      border-radius: 105px 105px 14px 14px;
+      border: 3px solid #e6c26b;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 3;
+      margin: 14px 0;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(120, 23, 39, 0.18);
-      animation: royalGlow 3.2s ease-in-out infinite;
     }
 
-    @keyframes royalGlow {
-      0%, 100% { box-shadow: 0 10px 24px rgba(120, 23, 39, 0.16), 0 0 0 0 rgba(201, 154, 62, 0.25); }
-      50% { box-shadow: 0 14px 32px rgba(120, 23, 39, 0.28), 0 0 18px 4px rgba(201, 154, 62, 0.45); }
-    }
-
-    .couple-arch img {
+    .palace-arch-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      border-radius: 107px 107px 10px 10px;
+      border-radius: 98px 98px 10px 10px;
       display: block;
-      animation: gentleZoom 8s ease-in-out infinite alternate;
     }
 
-    @keyframes gentleZoom {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.07); }
-    }
-
-    /* Scroll Reveal & Golden Shine on Images */
-    .photo-reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.9);
-      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    .scroll-cue {
       position: relative;
-      overflow: hidden;
+      z-index: 3;
+      color: #f5e4bc;
+      font-size: 0.76rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: bounceDown 1.6s infinite;
     }
 
-    .photo-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
     }
 
-    .photo-reveal::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 70%;
-      height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-20deg);
-      pointer-events: none;
-    }
-
-    .photo-reveal.is-visible::after {
-      animation: goldShine 1.4s ease 0.3s forwards;
-    }
-
-    @keyframes goldShine {
-      to { left: 150%; }
-    }
-
-    .couple-title {
-      font-size: 2.2rem;
-      color: var(--maroon);
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .amp {
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    .parents-box {
-      font-size: 0.88rem;
-      color: #5c4033;
-      margin-top: 12px;
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.75);
-      border-radius: 12px;
-      border: 1px dashed var(--gold);
-    }
-
-    /* ================= SECTION COMMON ================= */
+    /* ================= CORDIAL INVITE CARD ================= */
     section {
-      padding: 28px 18px;
+      padding: 34px 20px;
       text-align: center;
     }
 
-    .sec-tag {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #9a6b21;
-      font-weight: 700;
+    .invite-card {
+      background: var(--card-bg);
+      border: 1.5px solid #e3c896;
+      border-radius: 20px;
+      padding: 30px 18px;
+      box-shadow: 0 10px 28px rgba(120, 23, 39, 0.07);
     }
 
-    .sec-title {
-      font-size: 1.55rem;
+    .om-symbol {
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .shloka {
+      font-size: 0.84rem;
+      color: #7c5838;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .cordially {
+      font-size: 1.7rem;
+      font-style: italic;
       color: var(--maroon);
-      margin: 4px 0 16px;
+      margin-bottom: 8px;
     }
 
-    /* ================= SCRATCH CARD ================= */
-    .scratch-section {
-      background: var(--blush);
-      border-top: 1px solid var(--light-gold);
-      border-bottom: 1px solid var(--light-gold);
+    .invite-sub {
+      font-size: 0.88rem;
+      color: #69493a;
+      max-width: 320px;
+      margin: 0 auto 18px;
     }
 
-    .scratch-wrapper {
+    .big-couple-name {
+      font-size: 2.15rem;
+      font-style: italic;
+      color: var(--maroon);
+      line-height: 1.2;
+    }
+
+    .parent-line {
+      font-size: 0.82rem;
+      color: #6b4c3b;
+      margin: 4px 0 14px;
+    }
+
+    .with-script {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 6px 0;
+    }
+
+    /* ================= HEART SCRATCH CARD ================= */
+    .heart-section {
+      background: linear-gradient(180deg, #fbf5ee 0%, #f8e8ec 50%, #fbf5ee 100%);
+    }
+
+    .mini-label {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #9e6f24;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: 1.4rem;
+      color: var(--maroon);
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .heart-scratch-box {
       position: relative;
-      width: 280px;
-      height: 140px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2.5px solid var(--gold);
-      background: #fff;
-      box-shadow: 0 8px 20px rgba(120, 23, 39, 0.14);
+      width: 250px;
+      height: 230px;
+      margin: 0 auto 14px;
     }
 
-    .date-secret {
+    .heart-revealed-date {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, #fffdf8, #fce8ec);
-      padding: 10px;
+      padding-bottom: 14px;
     }
 
-    .date-secret .big-date {
-      font-size: 1.45rem;
+    .heart-revealed-date .num {
+      font-size: 2rem;
       font-weight: 800;
+      color: var(--maroon);
+      line-height: 1;
+    }
+
+    .heart-revealed-date .mon {
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: #8c5d19;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .heart-revealed-date .yr {
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--maroon);
     }
 
-    .date-secret .venue-short {
-      font-size: 0.85rem;
-      color: #5c4033;
-      margin-top: 4px;
-    }
-
-    #scratchCanvas {
+    #heartCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -398,379 +477,388 @@
       cursor: pointer;
     }
 
-    .scratch-hint {
-      font-size: 0.82rem;
-      color: #781727;
-      font-weight: 600;
-    }
-
     /* ================= COUNTDOWN ================= */
-    .countdown-grid {
+    .countdown-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      max-width: 380px;
-      margin: 0 auto;
+      gap: 8px;
+      max-width: 360px;
+      margin: 18px auto 0;
     }
 
-    .time-box {
+    .cd-pill {
       background: var(--maroon);
       color: #fff;
-      padding: 12px 6px;
+      padding: 10px 4px;
       border-radius: 12px;
       border: 1.5px solid var(--gold);
     }
 
-    .time-box span {
+    .cd-pill span {
       display: block;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--light-gold);
     }
 
-    .time-box small {
-      font-size: 0.72rem;
+    .cd-pill small {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
     }
 
-    /* ================= EVENTS CARDS ================= */
-    .events-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .event-card {
-      background: #fff;
-      border: 1.5px solid var(--light-gold);
-      border-left: 5px solid var(--maroon);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .event-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .event-card h3 {
-      color: var(--maroon);
-      font-size: 1.15rem;
-    }
-
-    .dress-tag {
-      background: var(--blush);
-      color: var(--maroon);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 12px;
-    }
-
-    .event-info {
-      font-size: 0.88rem;
-      color: #4a3525;
-      margin-bottom: 10px;
-    }
-
-    .map-btn {
-      display: inline-block;
-      background: var(--cream);
-      color: var(--maroon);
-      border: 1px solid var(--gold);
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 20px;
-    }
-
-    /* ================= GALLERY SLIDER ================= */
-    .gallery-scroll {
+    /* ================= PHOTO CAROUSEL & OUR STORY ================= */
+    .carousel-track {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 6px 4px 12px;
+      padding: 6px 8px 14px;
     }
 
-    .gallery-item {
-      min-width: 240px;
+    .story-photo-card {
+      min-width: 235px;
       height: 315px;
       scroll-snap-align: center;
-      border-radius: 16px;
+      border-radius: 18px;
+      overflow: hidden;
       border: 2.5px solid var(--gold);
-      flex-shrink: 0;
       background: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(120, 23, 39, 0.14);
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(120, 23, 39, 0.14);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.35s ease;
     }
 
-    .gallery-item:active,
-    .gallery-item:hover {
-      transform: scale(1.03);
-      box-shadow: 0 12px 26px rgba(120, 23, 39, 0.24);
+    .story-photo-card:active {
+      transform: scale(0.97);
     }
 
-    .gallery-item img {
+    .story-photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.6s ease;
     }
 
-    .gallery-item:hover img {
-      transform: scale(1.06);
+    .our-story-box {
+      background: var(--card-bg);
+      border: 1px solid #e6cfa3;
+      border-radius: 20px;
+      padding: 26px 20px;
+      margin-top: 18px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
     }
 
-    /* ================= FULLSCREEN PHOTO ZOOM MODAL ================= */
-    #photoModal {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 5, 10, 0.88);
-      z-index: 10005;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      backdrop-filter: blur(4px);
+    .our-story-box h2 {
+      font-size: 1.9rem;
+      font-style: italic;
+      color: var(--maroon);
+      margin-bottom: 12px;
     }
 
-    #photoModal.active {
-      display: flex;
-      animation: fadeBg 0.3s ease;
+    .our-story-box p {
+      font-size: 0.9rem;
+      color: #5a3c2e;
+      font-style: italic;
+      margin-bottom: 10px;
     }
 
-    @keyframes fadeBg {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    /* ================= WEDDING EVENTS CARDS ================= */
+    .luxury-event-card {
+      background: var(--card-bg);
+      border: 1.5px solid #e4cb9c;
+      border-radius: 22px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 26px rgba(120, 23, 39, 0.08);
     }
 
-    #photoModal img {
-      max-width: 94%;
-      max-height: 82vh;
+    .luxury-event-card h3 {
+      font-size: 1.85rem;
+      font-style: italic;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .ev-date {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #7d5724;
+      text-transform: uppercase;
+    }
+
+    .ev-time {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: #8c6b53;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .ev-photo {
+      width: 100%;
+      height: 280px;
       border-radius: 16px;
-      border: 3px solid var(--gold);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-      animation: popZoom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes popZoom {
-      from { transform: scale(0.72); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .close-modal {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      background: var(--maroon);
-      color: var(--light-gold);
-      border: 2px solid var(--gold);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      font-weight: bold;
+      overflow: hidden;
+      border: 2px solid #e6cfa3;
+      margin-bottom: 14px;
       cursor: pointer;
     }
 
-    /* ================= RSVP & BLESSINGS ================= */
-    .rsvp-box {
-      background: var(--blush);
-      border-top: 2px solid var(--light-gold);
+    .ev-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
-    .rsvp-form {
+    .ev-venue-title {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: #9e6f24;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .ev-venue-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin: 3px 0;
+    }
+
+    .ev-venue-addr {
+      font-size: 0.8rem;
+      color: #6b4c3b;
+      margin-bottom: 12px;
+    }
+
+    .pill-map-btn {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 25px;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+      color: var(--maroon);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    /* ================= FLIGHT TRAVEL TRANSITION ================= */
+    .travel-box {
+      padding: 22px 16px;
+      margin: 10px 0 22px;
+      background: linear-gradient(180deg, #fffdf9, #f7ece0);
+      border-radius: 20px;
+      border: 1px dashed var(--gold);
+    }
+
+    .flight-path {
       display: flex;
-      flex-direction: column;
-      gap: 11px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--maroon);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .plane-icon {
+      font-size: 1.4rem;
+      display: inline-block;
+      animation: flyPlane 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes flyPlane {
+      from { transform: translateX(-8px) rotate(-6deg); }
+      to { transform: translateX(8px) rotate(6deg); }
+    }
+
+    .dest-city {
+      font-size: 1.55rem;
+      letter-spacing: 4px;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    /* ================= BOARDING PASS RSVP ================= */
+    .boarding-pass {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid #e0c28d;
+      box-shadow: 0 12px 30px rgba(120, 23, 39, 0.12);
       text-align: left;
     }
 
-    .rsvp-form input,
-    .rsvp-form select,
-    .rsvp-form textarea {
+    .bp-header {
+      background: var(--maroon);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .bp-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 2px dashed #e3c896;
+      background: #fffaf3;
+    }
+
+    .bp-code h4 {
+      font-size: 1.7rem;
+      color: var(--maroon);
+      line-height: 1;
+    }
+
+    .bp-code small {
+      font-size: 0.74rem;
+      color: #7c5838;
+    }
+
+    .bp-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bp-label {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: #8c6239;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .bp-body input,
+    .bp-body select,
+    .bp-body textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      border: 1.5px solid var(--gold);
-      background: #fff;
-      font-size: 0.92rem;
+      border: 1.5px solid #e0c28d;
+      font-size: 0.9rem;
+      background: #fffdf9;
       color: var(--text);
       outline: none;
     }
 
-    .wa-btn {
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      padding: 13px;
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-pill {
+      padding: 10px;
       border-radius: 10px;
-      font-size: 0.96rem;
+      border: 1.5px solid #e0c28d;
+      background: #fffdf9;
+      color: var(--maroon);
       font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
       text-align: center;
-      margin-top: 4px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
     }
 
-    .wishes-wall {
-      margin-top: 18px;
-      text-align: left;
+    .choice-pill.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
     }
 
-    .wish-item {
-      background: #fff;
-      border-left: 3px solid var(--gold);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
-    }
-
-    footer {
-      background: var(--dark-maroon);
+    .send-bp-btn {
+      background: var(--maroon);
       color: var(--light-gold);
-      text-align: center;
-      padding: 20px 14px;
-      font-size: 0.84rem;
+      border: 1.5px solid var(--gold);
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 4px;
     }
-  </style>
-</head>
-<body>
 
-  <!-- FLOWER PETALS LAYER -->
-  <div id="petalLayer"></div>
+    /* ================= AIRMAIL POSTCARD + WAX SEAL FOOTER ================= */
+    .postcard-wrap {
+      padding: 10px;
+      margin: 10px 16px 28px;
+      border-radius: 20px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #8e1b2e 0px,
+        #8e1b2e 12px,
+        #fffaf3 12px,
+        #fffaf3 22px,
+        #c99a3e 22px,
+        #c99a3e 34px,
+        #fffaf3 34px,
+        #fffaf3 44px
+      );
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
 
-  <!-- PHOTO ZOOM LIGHTBOX MODAL -->
-  <div id="photoModal" onclick="closePhotoModal()">
-    <button class="close-modal" onclick="closePhotoModal()">✕</button>
-    <img id="modalImg" src="" alt="Couple Photo Zoom" />
-  </div>
+    .postcard-inner {
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+    }
 
-  <!-- CHECKBOX TOGGLE FOR PURE CSS GATE -->
-  <input type="checkbox" id="gateToggle" style="display:none;" />
+    .postcard-inner h3 {
+      font-size: 1.9rem;
+      font-style: italic;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
 
-  <!-- ROYAL GATE OVERLAY -->
-  <div id="gateOverlay">
-    <div class="gate-door gate-left">
-      <div class="gate-pattern"></div>
-    </div>
-    <div class="gate-door gate-right">
-      <div class="gate-pattern"></div>
-    </div>
-    <div class="gate-center">
-      <div class="gate-sub">Wedding Invitation</div>
-      <div class="gate-names serif">Vihaan &amp; Anaya</div>
-      <label for="gateToggle" class="open-btn" onclick="handleCardOpen()">Tap to Open</label>
-    </div>
-  </div>
+    .stamp-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 18px 0;
+    }
 
-  <!-- FLOATING MUSIC BUTTON -->
-  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Music On/Off">🔇</button>
+    .post-stamp {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2px dashed #b5894c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #8c5d19;
+      transform: rotate(-10deg);
+    }
 
-  <div class="wrapper">
-
-    <!-- HERO SECTION -->
-    <div class="hero">
-      <div class="mantra">॥ श्री गणेशाय नमः ॥</div>
-      <div class="invite-line">Together with their families</div>
-
-      <div class="couple-arch photo-reveal" onclick="showerPetals(30); openPhotoModal('182827.jpg')">
-        <img src="182827.jpg" alt="Vihaan & Anaya" />
-      </div>
-
-      <h1 class="couple-title serif">Vihaan <span class="amp">&amp;</span> Anaya</h1>
-      <p style="font-size:0.9rem; color:#6b4c3b;">Request the honour of your presence at their wedding celebration</p>
-
-      <div class="parents-box">
-        <strong>Groom:</strong> S/o Smt. Sunita &amp; Shri Rajesh Sharma<br />
-        <strong>Bride:</strong> D/o Smt. Meera &amp; Shri Anil Verma
-      </div>
-    </div>
-
-    <!-- SCRATCH TO REVEAL DATE -->
-    <section class="scratch-section">
-      <div class="sec-tag">Save The Date</div>
-      <h2 class="sec-title serif">Scratch to Reveal Date</h2>
-
-      <div class="scratch-wrapper">
-        <div class="date-secret">
-          <div class="big-date serif">14 February 2027</div>
-          <div class="venue-short">Royal Heritage Palace, Jaipur</div>
-        </div>
-        <canvas id="scratchCanvas" width="280" height="140"></canvas>
-      </div>
-      <div class="scratch-hint" id="scratchStatus">👆 Ungli se gold card ko scratch karein</div>
-    </section>
-
-    <!-- COUNTDOWN TIMER -->
-    <section>
-      <div class="sec-tag">Counting Every Moment</div>
-      <h2 class="sec-title serif">Wedding Countdown</h2>
-      <div class="countdown-grid">
-        <div class="time-box"><span id="days">00</span><small>Days</small></div>
-        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
-        <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
-        <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
-      </div>
-    </section>
-
-    <!-- WEDDING FUNCTIONS & MAP -->
-    <section style="background:#fff; border-top:1px solid #f3e1b6;">
-      <div class="sec-tag">Celebrations</div>
-      <h2 class="sec-title serif">Wedding Events</h2>
-
-      <div class="events-list">
-        <div class="event-card">
-          <div class="event-top">
-            <h3>🌼 Haldi Ceremony</h3>
-            <span class="dress-tag">Dress: Yellow</span>
-          </div>
-          <div class="event-info">
-            <strong>Date:</strong> 13 Feb 2027 • 10:30 AM<br />
-            <strong>Venue:</strong> Poolside Lawn, Royal Heritage Palace
-          </div>
-          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
-        </div>
-
-        <div class="event-card">
-          <div class="event-top">
-            <h3>🎶 Mehendi &amp; Sangeet</h3>
-            <span class="dress-tag">Dress: Green / Festive</span>
-          </div>
-          <div class="event-info">
-            <strong>Date:</strong> 13 Feb 2027 • 07:00 PM<br />
-            <strong>Venue:</strong> Darbar Banquet Hall, Jaipur
-          </div>
-          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
-        </div>
-
-        <div class="event-card">
-          <div class="event-top">
-            <h3>💍 Royal Wedding &amp; Reception</h3>
-            <span class="dress-tag">Dress: Traditional Royal</span>
-          </div>
-          <div class="event-info">
-            <strong>Baraat:</strong> 14 Feb 2027 • 07:30 PM<br />
-            <strong>Venue:</strong> Grand Courtyard, Royal Heritage Palace
-          </div>
-          <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 View on Map</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- COUPLE PHOTO GALLERY -->
-    <section>
-      <div class="sec-tag">Sweet Memories</div>
-      <h2 class="sec-title serif">Our Moments</h2>
-      <p style="font-size:0.8rem; color:#7a5a46; margi
+    .wax-seal {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #b8293d 0%, #7d1122 65%, #4a0711 100%);
+      border: 4px solid #961a2d;
+      box-shadow: 0 6px 15px rgba(74, 7, 17, 0.45), inset 0  0.45), inset 0 
