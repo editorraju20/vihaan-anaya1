@@ -1,864 +1,253 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vihaan & Anaya - Royal Wedding Invitation</title>
-  <style>
-    :root {
-      --maroon: #781727;
-      --dark-maroon: #450b15;
-      --gold: #c99a3e;
-      --light-gold: #f5e4bc;
-      --cream: #fbf5ee;
-      --card-bg: #fffdf9;
-      --blush: #f8e4e8;
-      --text: #3a1f16;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background-color: #f3eae0;
-      color: var(--text);
-      overflow-x: hidden;
-      line-height: 1.65;
-    }
-
-    .serif {
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-
-    /* ================= FLOWER PETALS LAYER ================= */
-    #petalLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9600;
-      overflow: hidden;
-    }
-
-    .flower-petal {
-      position: absolute;
-      top: -35px;
-      border-radius: 150% 0 150% 0;
-      opacity: 0.92;
-      animation: petalFall linear forwards;
-    }
-
-    @keyframes petalFall {
-      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.95; }
-      50% { transform: translate3d(var(--sway, 35px), 52vh, 0) rotate(190deg); }
-      100% { transform: translate3d(calc(var(--sway, 35px) * -0.7), 108vh, 0) rotate(380deg); opacity: 0; }
-    }
-
-    /* ================= SPINNING VINYL MUSIC DISC ================= */
-    .vinyl-btn {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 900;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #c99a3e 0%, #c99a3e 22%, #1c1917 24%, #292524 65%, #0c0a09 100%);
-      color: #fff;
-      border: 2px solid var(--gold);
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .vinyl-btn.spinning {
-      animation: spinDisc 4s linear infinite;
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ================= ROYAL RIBBON & GOLDEN GATE OVERLAY ================= */
-    #gateOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      overflow: hidden;
-      transition: visibility 1.4s ease, opacity 0.6s ease 0.9s;
-    }
-
-    #gateOverlay.opened {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-door {
-      width: 50%;
-      height: 100%;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.25), transparent 65%),
-        repeating-linear-gradient(90deg, #5c101d 0px, #781727 18px, #4d0c17 36px);
-      position: relative;
-      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1) 0.25s;
-      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.65);
-    }
-
-    .gate-left {
-      border-right: 3px solid #e6c26b;
-    }
-
-    .gate-right {
-      border-left: 3px solid #e6c26b;
-    }
-
-    #gateOverlay.opened .gate-left {
-      transform: translateX(-104%);
-    }
-
-    #gateOverlay.opened .gate-right {
-      transform: translateX(104%);
-    }
-
-    .gate-grill {
-      position: absolute;
-      inset: 16px;
-      border: 2px solid rgba(230, 194, 107, 0.6);
-      border-radius: 8px;
-      background-image: radial-gradient(rgba(230, 194, 107, 0.28) 1.5px, transparent 1.5px);
-      background-size: 18px 18px;
-    }
-
-    /* Floral Garland Top */
-    .gate-flowers {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 1.5rem;
-      letter-spacing: 4px;
-      padding: 10px 4px;
-      background: linear-gradient(180deg, rgba(45, 7, 13, 0.85), transparent);
-      z-index: 10001;
-      transition: opacity 0.5s ease;
-    }
-
-    #gateOverlay.opened .gate-flowers {
-      opacity: 0;
-    }
-
-    /* Pink Silk Ribbon & Bow */
-    .ribbon-band {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 26px;
-      transform: translateY(-50%);
-      background: linear-gradient(180deg, #f9c5d1 0%, #ee9ca7 50%, #d97b8a 100%);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
-      z-index: 10001;
-      transition: transform 0.6s ease, opacity 0.5s ease;
-    }
-
-    #gateOverlay.opened .ribbon-band {
-      transform: translateY(-50%) scaleX(0);
-      opacity: 0;
-    }
-
-    .ribbon-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10002;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.5s ease, opacity 0.4s ease;
-    }
-
-    #gateOverlay.opened .ribbon-center {
-      transform: translate(-50%, -50%) scale(0.5);
-      opacity: 0;
-    }
-
-    .bow-circle {
-      width: 145px;
-      height: 145px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffe4ec 0%, #f4a7b9 65%, #d6768c 100%);
-      border: 3px solid #fff5f7;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(244, 167, 185, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      animation: pulseBow 1.8s infinite;
-    }
-
-    @keyframes pulseBow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    .bow-circle span {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #5c101d;
-      text-transform: uppercase;
-    }
-
-    .bow-circle strong {
-      font-size: 0.95rem;
-      color: #450b15;
-      margin-top: 3px;
-      letter-spacing: 1px;
-    }
-
-    /* ================= MAIN WRAPPER ================= */
-    .wrapper {
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--cream);
-      box-shadow: 0 0 35px rgba(69, 11, 21, 0.16);
-      overflow: hidden;
-    }
-
-    /* ================= MOONLIT ROYAL PALACE HERO ================= */
-    .palace-hero {
-      position: relative;
-      min-height: 92vh;
-      background: radial-gradient(circle at 50% 24%, #2c4c7e 0%, #162644 48%, #0b1324 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      padding: 44px 20px 34px;
-      overflow: hidden;
-    }
-
-    .stars-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(2px 2px at 20% 15%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 78% 12%, #f5e4bc, transparent),
-        radial-gradient(2px 2px at 85% 32%, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 14% 38%, #f5e4bc, transparent),
-        radial-gradient(2px 2px at 62% 20%, #fff, transparent);
-      opacity: 0.85;
-    }
-
-    .full-moon {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fffdf7 0%, #f7e6b7 60%, #d4af37 100%);
-      box-shadow: 0 0 45px rgba(247, 230, 183, 0.75), 0 0 90px rgba(212, 175, 55, 0.4);
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 2;
-      animation: moonFloat 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes moonFloat {
-      from { transform: translateY(0); }
-      to { transform: translateY(-7px); }
-    }
-
-    .hero-names-box {
-      position: relative;
-      z-index: 3;
-      margin-top: -12px;
-    }
-
-    .hero-names-box h1 {
-      font-size: 2.7rem;
-      font-weight: normal;
-      font-style: italic;
-      color: #fff8e7;
-      line-height: 1.12;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
-    }
-
-    .hero-weds {
-      display: block;
-      font-size: 0.85rem;
-      font-style: normal;
-      letter-spacing: 5px;
-      color: #f3d078;
-      margin: 6px 0;
-      text-transform: uppercase;
-    }
-
-    .palace-arch-photo {
-      width: 210px;
-      height: 255px;
-      border-radius: 105px 105px 14px 14px;
-      border: 3px solid #e6c26b;
-      padding: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
-      position: relative;
-      z-index: 3;
-      margin: 14px 0;
-      cursor: pointer;
-    }
-
-    .palace-arch-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 98px 98px 10px 10px;
-      display: block;
-    }
-
-    .scroll-cue {
-      position: relative;
-      z-index: 3;
-      color: #f5e4bc;
-      font-size: 0.76rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      animation: bounceDown 1.6s infinite;
-    }
-
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    /* ================= CORDIAL INVITE CARD ================= */
-    section {
-      padding: 34px 20px;
-      text-align: center;
-    }
-
-    .invite-card {
-      background: var(--card-bg);
-      border: 1.5px solid #e3c896;
-      border-radius: 20px;
-      padding: 30px 18px;
-      box-shadow: 0 10px 28px rgba(120, 23, 39, 0.07);
-    }
-
-    .om-symbol {
-      font-size: 1.6rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .shloka {
-      font-size: 0.84rem;
-      color: #7c5838;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .cordially {
-      font-size: 1.7rem;
-      font-style: italic;
-      color: var(--maroon);
-      margin-bottom: 8px;
-    }
-
-    .invite-sub {
-      font-size: 0.88rem;
-      color: #69493a;
-      max-width: 320px;
-      margin: 0 auto 18px;
-    }
-
-    .big-couple-name {
-      font-size: 2.15rem;
-      font-style: italic;
-      color: var(--maroon);
-      line-height: 1.2;
-    }
-
-    .parent-line {
-      font-size: 0.82rem;
-      color: #6b4c3b;
-      margin: 4px 0 14px;
-    }
-
-    .with-script {
-      font-size: 1.25rem;
-      font-style: italic;
-      color: var(--gold);
-      margin: 6px 0;
-    }
-
-    /* ================= HEART SCRATCH CARD ================= */
-    .heart-section {
-      background: linear-gradient(180deg, #fbf5ee 0%, #f8e8ec 50%, #fbf5ee 100%);
-    }
-
-    .mini-label {
-      font-size: 0.72rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #9e6f24;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .section-heading {
-      font-size: 1.4rem;
-      color: var(--maroon);
-      letter-spacing: 0.5px;
-      margin-bottom: 20px;
-    }
-
-    .heart-scratch-box {
-      position: relative;
-      width: 250px;
-      height: 230px;
-      margin: 0 auto 14px;
-    }
-
-    .heart-revealed-date {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-bottom: 14px;
-    }
-
-    .heart-revealed-date .num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--maroon);
-      line-height: 1;
-    }
-
-    .heart-revealed-date .mon {
-      font-size: 1.15rem;
-      letter-spacing: 3px;
-      color: #8c5d19;
-      font-weight: 700;
-      margin: 4px 0;
-    }
-
-    .heart-revealed-date .yr {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--maroon);
-    }
-
-    #heartCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: pointer;
-    }
-
-    /* ================= COUNTDOWN ================= */
-    .countdown-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      max-width: 360px;
-      margin: 18px auto 0;
-    }
-
-    .cd-pill {
-      background: var(--maroon);
-      color: #fff;
-      padding: 10px 4px;
-      border-radius: 12px;
-      border: 1.5px solid var(--gold);
-    }
-
-    .cd-pill span {
-      display: block;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--light-gold);
-    }
-
-    .cd-pill small {
-      font-size: 0.68rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* ================= PHOTO CAROUSEL & OUR STORY ================= */
-    .carousel-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 6px 8px 14px;
-    }
-
-    .story-photo-card {
-      min-width: 235px;
-      height: 315px;
-      scroll-snap-align: center;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2.5px solid var(--gold);
-      background: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(120, 23, 39, 0.14);
-      cursor: pointer;
-      transition: transform 0.35s ease;
-    }
-
-    .story-photo-card:active {
-      transform: scale(0.97);
-    }
-
-    .story-photo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .our-story-box {
-      background: var(--card-bg);
-      border: 1px solid #e6cfa3;
-      border-radius: 20px;
-      padding: 26px 20px;
-      margin-top: 18px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
-    }
-
-    .our-story-box h2 {
-      font-size: 1.9rem;
-      font-style: italic;
-      color: var(--maroon);
-      margin-bottom: 12px;
-    }
-
-    .our-story-box p {
-      font-size: 0.9rem;
-      color: #5a3c2e;
-      font-style: italic;
-      margin-bottom: 10px;
-    }
-
-    /* ================= WEDDING EVENTS CARDS ================= */
-    .luxury-event-card {
-      background: var(--card-bg);
-      border: 1.5px solid #e4cb9c;
-      border-radius: 22px;
-      padding: 24px 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 26px rgba(120, 23, 39, 0.08);
-    }
-
-    .luxury-event-card h3 {
-      font-size: 1.85rem;
-      font-style: italic;
-      color: var(--maroon);
-      margin-bottom: 4px;
-    }
-
-    .ev-date {
-      font-size: 0.86rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #7d5724;
-      text-transform: uppercase;
-    }
-
-    .ev-time {
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
-      color: #8c6b53;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-    }
-
-    .ev-photo {
-      width: 100%;
-      height: 280px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid #e6cfa3;
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
-    .ev-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .ev-venue-title {
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      color: #9e6f24;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .ev-venue-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--maroon);
-      margin: 3px 0;
-    }
-
-    .ev-venue-addr {
-      font-size: 0.8rem;
-      color: #6b4c3b;
-      margin-bottom: 12px;
-    }
-
-    .pill-map-btn {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 25px;
-      border: 1.5px solid var(--gold);
-      background: #fff;
-      color: var(--maroon);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    /* ================= FLIGHT TRAVEL TRANSITION ================= */
-    .travel-box {
-      padding: 22px 16px;
-      margin: 10px 0 22px;
-      background: linear-gradient(180deg, #fffdf9, #f7ece0);
-      border-radius: 20px;
-      border: 1px dashed var(--gold);
-    }
-
-    .flight-path {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      color: var(--maroon);
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .plane-icon {
-      font-size: 1.4rem;
-      display: inline-block;
-      animation: flyPlane 2.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes flyPlane {
-      from { transform: translateX(-8px) rotate(-6deg); }
-      to { transform: translateX(8px) rotate(6deg); }
-    }
-
-    .dest-city {
-      font-size: 1.55rem;
-      letter-spacing: 4px;
-      color: var(--maroon);
-      font-weight: 700;
-    }
-
-    /* ================= BOARDING PASS RSVP ================= */
-    .boarding-pass {
-      background: #fff;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1.5px solid #e0c28d;
-      box-shadow: 0 12px 30px rgba(120, 23, 39, 0.12);
-      text-align: left;
-    }
-
-    .bp-header {
-      background: var(--maroon);
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .bp-route {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 20px;
-      border-bottom: 2px dashed #e3c896;
-      background: #fffaf3;
-    }
-
-    .bp-code h4 {
-      font-size: 1.7rem;
-      color: var(--maroon);
-      line-height: 1;
-    }
-
-    .bp-code small {
-      font-size: 0.74rem;
-      color: #7c5838;
-    }
-
-    .bp-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bp-label {
-      font-size: 0.7rem;
-      letter-spacing: 1.5px;
-      color: #8c6239;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .bp-body input,
-    .bp-body select,
-    .bp-body textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #e0c28d;
-      font-size: 0.9rem;
-      background: #fffdf9;
-      color: var(--text);
-      outline: none;
-    }
-
-    .choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .choice-pill {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1.5px solid #e0c28d;
-      background: #fffdf9;
-      color: var(--maroon);
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .choice-pill.active {
-      background: var(--maroon);
-      color: #fff;
-      border-color: var(--maroon);
-    }
-
-    .send-bp-btn {
-      background: var(--maroon);
-      color: var(--light-gold);
-      border: 1.5px solid var(--gold);
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    /* ================= AIRMAIL POSTCARD + WAX SEAL FOOTER ================= */
-    .postcard-wrap {
-      padding: 10px;
-      margin: 10px 16px 28px;
-      border-radius: 20px;
-      background: repeating-linear-gradient(
-        -45deg,
-        #8e1b2e 0px,
-        #8e1b2e 12px,
-        #fffaf3 12px,
-        #fffaf3 22px,
-        #c99a3e 22px,
-        #c99a3e 34px,
-        #fffaf3 34px,
-        #fffaf3 44px
-      );
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-    }
-
-    .postcard-inner {
-      background: #fffdf9;
-      border-radius: 14px;
-      padding: 26px 18px;
-      text-align: center;
-    }
-
-    .postcard-inner h3 {
-      font-size: 1.9rem;
-      font-style: italic;
-      color: var(--maroon);
-      margin-bottom: 8px;
-    }
-
-    .stamp-seal-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 18px 0;
-    }
-
-    .post-stamp {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      border: 2px dashed #b5894c;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #8c5d19;
-      transform: rotate(-10deg);
-    }
-
-    .wax-seal {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #b8293d 0%, #7d1122 65%, #4a0711 100%);
-      border: 4px solid #961a2d;
-      box-shadow: 0 6px 15px rgba(74, 7, 17, 0.45), inset 0  0.45), inset 0 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vihaan & Anaya - Wedding Invitation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3eae0;color:#3a1f16;overflow-x:hidden;line-height:1.6}
+.serif{font-family:Georgia,serif}
+#petalLayer{position:fixed;inset:0;pointer-events:none;z-index:9600;overflow:hidden}
+.petal{position:absolute;top:-30px;border-radius:150% 0 150% 0;opacity:.92;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}15%{opacity:.95}50%{transform:translate3d(var(--sway,30px),52vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--sway,30px)*-0.7),108vh,0) rotate(360deg);opacity:0}}
+.vinyl{position:fixed;bottom:18px;right:18px;z-index:900;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#c99a3e 22%,#1c1917 25%,#0c0a09 100%);color:#fff;border:2px solid #c99a3e;font-size:1rem;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.35)}
+.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#gateOverlay{position:fixed;inset:0;z-index:9999;display:flex;overflow:hidden;transition:visibility 1.3s,opacity .6s .8s}
+#gateOverlay.opened{opacity:0;visibility:hidden;pointer-events:none}
+.door{width:50%;height:100%;background:repeating-linear-gradient(90deg,#5c101d 0,#781727 18px,#4d0c17 36px);position:relative;transition:transform 1.2s cubic-bezier(.77,0,.175,1) .2s;box-shadow:inset 0 0 40px rgba(0,0,0,.65)}
+.door-l{border-right:3px solid #e6c26b}
+.door-r{border-left:3px solid #e6c26b}
+#gateOverlay.opened .door-l{transform:translateX(-104%)}
+#gateOverlay.opened .door-r{transform:translateX(104%)}
+.grill{position:absolute;inset:14px;border:2px solid rgba(230,194,107,.55);background-image:radial-gradient(rgba(230,194,107,.28) 1.5px,transparent 1.5px);background-size:18px 18px}
+.garland{position:absolute;top:0;left:0;right:0;text-align:center;font-size:1.4rem;letter-spacing:4px;padding:10px;background:linear-gradient(180deg,rgba(45,7,13,.85),transparent);z-index:10001}
+.ribbon{position:absolute;top:50%;left:0;right:0;height:24px;transform:translateY(-50%);background:linear-gradient(180deg,#f9c5d1,#ee9ca7,#d97b8a);box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:10001;transition:transform .5s,opacity .5s}
+#gateOverlay.opened .ribbon{transform:translateY(-50%) scaleX(0);opacity:0}
+.bow-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10002;cursor:pointer;transition:transform .4s,opacity .4s}
+#gateOverlay.opened .bow-wrap{transform:translate(-50%,-50%) scale(.5);opacity:0}
+.bow{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ffe4ec,#f4a7b9 65%,#d6768c);border:3px solid #fff5f7;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 8px rgba(244,167,185,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.bow span{font-size:.72rem;font-weight:800;letter-spacing:2px;color:#5c101d;text-transform:uppercase}
+.bow strong{font-size:.98rem;color:#450b15;margin-top:2px;letter-spacing:1px}
+.wrap{max-width:480px;margin:0 auto;background:#fbf5ee;box-shadow:0 0 30px rgba(69,11,21,.15)}
+section{padding:28px 18px;text-align:center}
+.tag{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:#9e6f24;font-weight:700;margin-bottom:5px}
+.heading{font-size:1.45rem;color:#781727;margin-bottom:16px}
+.hero{min-height:90vh;background:radial-gradient(circle at 50% 24%,#2c4c7e 0%,#162644 48%,#0b1324 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:40px 20px 28px}
+.moon{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf7,#f7e6b7 60%,#d4af37);box-shadow:0 0 45px rgba(247,230,183,.75);animation:float 3.5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-7px)}}
+.hero h1{font-size:2.5rem;font-weight:normal;font-style:italic;color:#fff8e7;line-height:1.15;text-shadow:0 4px 16px rgba(0,0,0,.7)}
+.weds{display:block;font-size:.82rem;font-style:normal;letter-spacing:5px;color:#f3d078;margin:5px 0;text-transform:uppercase}
+.arch{width:210px;height:255px;border-radius:105px 105px 14px 14px;border:3px solid #e6c26b;padding:5px;background:rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(0,0,0,.6);margin:12px 0;cursor:pointer;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:98px 98px 10px 10px;display:block;animation:zoom 7s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.06)}}
+.card{background:#fffdf9;border:1.5px solid #e3c896;border-radius:20px;padding:24px 16px;box-shadow:0 8px 24px rgba(120,23,39,.07)}
+.big-name{font-size:2.1rem;font-style:italic;color:#781727;line-height:1.2}
+.parents{font-size:.82rem;color:#6b4c3b;margin:4px 0 12px}
+.heart-sec{background:linear-gradient(180deg,#fbf5ee,#f8e8ec,#fbf5ee)}
+.heart-box{position:relative;width:240px;height:220px;margin:0 auto 12px}
+.heart-date{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12px}
+.heart-date .num{font-size:2rem;font-weight:800;color:#781727;line-height:1}
+.heart-date .mon{font-size:1.1rem;letter-spacing:3px;color:#8c5d19;font-weight:700;margin:4px 0}
+.heart-date .yr{font-size:1.2rem;font-weight:700;color:#781727}
+#heartCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:350px;margin:16px auto 0}
+.cd-box{background:#781727;color:#fff;padding:10px 4px;border-radius:12px;border:1.5px solid #c99a3e}
+.cd-box span{display:block;font-size:1.3rem;font-weight:800;color:#f5e4bc}
+.cd-box small{font-size:.66rem;letter-spacing:1px;text-transform:uppercase}
+.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 12px}
+.slide-pic{min-width:230px;height:305px;scroll-snap-align:center;border-radius:16px;overflow:hidden;border:2.5px solid #c99a3e;flex-shrink:0;background:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(120,23,39,.14)}
+.slide-pic img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.story{background:#fffdf9;border:1px solid #e6cfa3;border-radius:18px;padding:20px 16px;margin-top:16px}
+.ev-card{background:#fffdf9;border:1.5px solid #e4cb9c;border-radius:20px;padding:20px 14px;margin-bottom:18px;box-shadow:0 8px 22px rgba(120,23,39,.07)}
+.ev-card h3{font-size:1.75rem;font-style:italic;color:#781727;margin-bottom:4px}
+.ev-pic{width:100%;height:265px;border-radius:14px;overflow:hidden;border:2px solid #e6cfa3;margin:12px 0;cursor:pointer}
+.ev-pic img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.map-btn{display:inline-block;margin-top:10px;padding:7px 18px;border-radius:22px;border:1.5px solid #c99a3e;background:#fff;color:#781727;font-size:.78rem;font-weight:700;text-decoration:none}
+.flight{padding:18px;margin:8px 0 18px;background:#fffdf9;border-radius:18px;border:1px dashed #c99a3e;font-weight:800;color:#781727;letter-spacing:2px}
+.plane{display:inline-block;font-size:1.3rem;animation:fly 2s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.bp{background:#fff;border-radius:20px;overflow:hidden;border:1.5px solid #e0c28d;box-shadow:0 10px 26px rgba(120,23,39,.1);text-align:left}
+.bp-top{background:#781727;color:#fff;padding:11px 16px;display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.bp-route{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:2px dashed #e3c896;background:#fffaf3}
+.bp-form{padding:16px;display:flex;flex-direction:column;gap:11px}
+.bp-lbl{font-size:.68rem;letter-spacing:1.5px;color:#8c6239;font-weight:700;text-transform:uppercase;display:block;margin-bottom:3px}
+.bp-form input,.bp-form select,.bp-form textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #e0c28d;font-size:.9rem;background:#fffdf9;outline:none}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{padding:9px;border-radius:10px;border:1.5px solid #e0c28d;background:#fffdf9;color:#781727;font-weight:700;font-size:.82rem;cursor:pointer;text-align:center}
+.pill.active{background:#781727;color:#fff;border-color:#781727}
+.wa-btn{background:#781727;color:#f5e4bc;border:1.5px solid #c99a3e;padding:12px;border-radius:12px;font-size:.88rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.postcard{padding:9px;margin:8px 16px 26px;border-radius:18px;background:repeating-linear-gradient(-45deg,#8e1b2e 0,#8e1b2e 11px,#fffaf3 11px,#fffaf3 20px,#c99a3e 20px,#c99a3e 31px,#fffaf3 31px,#fffaf3 40px)}
+.post-in{background:#fffdf9;border-radius:12px;padding:24px 16px;text-align:center}
+.seal-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
+.stamp{width:70px;height:70px;border-radius:50%;border:2px dashed #b5894c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;color:#8c5d19;transform:rotate(-10deg)}
+.wax{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b8293d,#7d1122 65%,#4a0711);border:4px solid #961a2d;box-shadow:0 5px 14px rgba(74,7,17,.45);color:#f5d68a;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.05rem}
+#zoomModal{position:fixed;inset:0;background:rgba(20,5,10,.9);z-index:10010;display:none;align-items:center;justify-content:center;padding:16px}
+#zoomModal.show{display:flex}
+#zoomModal img{max-width:94%;max-height:82vh;border-radius:14px;border:3px solid #c99a3e}
+</style>
+</head>
+<body>
+<div id="petalLayer"></div>
+<div id="zoomModal" onclick="this.classList.remove('show')"><img id="zoomImg" src="" alt="Photo"></div>
+<button class="vinyl" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<div id="gateOverlay">
+  <div class="garland">🌸 🌼 🌺 🌹 🌺 🌼 🌸</div>
+  <div class="door door-l"><div class="grill"></div></div>
+  <div class="door door-r"><div class="grill"></div></div>
+  <div class="ribbon"></div>
+  <div class="bow-wrap" onclick="openGate()">
+    <div class="bow"><span>Tap To</span><strong>BEGIN</strong></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="moon"></div>
+    <div><h1 class="serif">Vihaan<span class="weds">Weds</span>Anaya</h1></div>
+    <div class="arch" onclick="petals(35);zoom('182827.jpg')"><img src="182827.jpg" alt="Vihaan & Anaya"></div>
+    <div style="color:#f5e4bc;font-size:.75rem;letter-spacing:3px">SCROLL DOWN ↓</div>
+  </div>
+
+  <section>
+    <div class="card">
+      <div style="font-size:1.5rem;color:#c99a3e">ॐ</div>
+      <p style="font-size:.82rem;color:#7c5838;margin:6px 0 14px">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+      <h2 class="serif" style="font-size:1.65rem;font-style:italic;color:#781727;margin-bottom:8px">We Cordially Invite You</h2>
+      <p style="font-size:.86rem;color:#69493a;margin-bottom:16px">Together with our families, we request the honour of your presence at the wedding of</p>
+      <div class="big-name serif">Vihaan</div>
+      <div class="parents">S/o Smt. Sunita &amp; Shri Rajesh Sharma</div>
+      <div class="serif" style="font-size:1.2rem;font-style:italic;color:#c99a3e">With</div>
+      <div class="big-name serif">Anaya</div>
+      <div class="parents" style="margin-bottom:0">D/o Smt. Meera &amp; Shri Anil Verma</div>
+    </div>
+  </section>
+
+  <section class="heart-sec">
+    <div class="tag">A Special Surprise</div>
+    <h2 class="heading serif">Scratch The Heart To Reveal Date</h2>
+    <div class="heart-box">
+      <div class="heart-date">
+        <div class="num serif">14</div>
+        <div class="mon">FEBRUARY</div>
+        <div class="yr serif">2027</div>
+      </div>
+      <canvas id="heartCanvas" width="240" height="220"></canvas>
+    </div>
+    <div id="scratchTxt" style="font-size:.8rem;color:#781727;font-weight:700">👆 Ungli se gold heart scratch karein</div>
+    <div class="cd-grid">
+      <div class="cd-box"><span id="d">00</span><small>Days</small></div>
+      <div class="cd-box"><span id="h">00</span><small>Hours</small></div>
+      <div class="cd-box"><span id="m">00</span><small>Mins</small></div>
+      <div class="cd-box"><span id="s">00</span><small>Secs</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tag">Captured Moments</div>
+    <h2 class="heading serif">Sweet Memories</h2>
+    <div class="slider">
+      <div class="slide-pic" onclick="zoom('182827.jpg')"><img src="182827.jpg" alt="1"></div>
+      <div class="slide-pic" onclick="zoom('182826.jpg')"><img src="182826.jpg" alt="2"></div>
+      <div class="slide-pic" onclick="zoom('182825.jpg')"><img src="182825.jpg" alt="3"></div>
+      <div class="slide-pic" onclick="zoom('182824.jpg')"><img src="182824.jpg" alt="4"></div>
+    </div>
+    <div class="story">
+      <h2 class="serif" style="font-size:1.8rem;font-style:italic;color:#781727;margin-bottom:8px">Our Story</h2>
+      <p style="font-size:.88rem;color:#5a3c2e;font-style:italic">Two hearts, one journey — what started with a simple smile turned into a lifetime promise of love, laughter, and togetherness.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="tag">Celebrations</div>
+    <h2 class="heading serif">Wedding Events</h2>
+    <div class="ev-card">
+      <h3 class="serif">Haldi &amp; Mehndi</h3>
+      <div style="font-size:.84rem;font-weight:700;color:#7d5724">13 FEBRUARY 2027 • 11:00 AM</div>
+      <div class="ev-pic" onclick="zoom('182826.jpg')"><img src="182826.jpg" alt="Haldi"></div>
+      <div style="font-weight:700;color:#781727">Poolside Courtyard, Royal Heritage</div>
+      <div style="font-size:.8rem;color:#6b4c3b">Civil Lines, Jaipur, Rajasthan</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 VIEW ON MAP</a>
+    </div>
+    <div class="ev-card">
+      <h3 class="serif">Sangeet Night</h3>
+      <div style="font-size:.84rem;font-weight:700;color:#7d5724">13 FEBRUARY 2027 • 07:30 PM</div>
+      <div class="ev-pic" onclick="zoom('182825.jpg')"><img src="182825.jpg" alt="Sangeet"></div>
+      <div style="font-weight:700;color:#781727">Darbar Ballroom, Grand Palace</div>
+      <div style="font-size:.8rem;color:#6b4c3b">Amer Road, Jaipur, Rajasthan</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 VIEW ON MAP</a>
+    </div>
+    <div class="flight">DEL ••• <span class="plane">✈️</span> ••• JAI<div class="serif" style="font-size:1.4rem;letter-spacing:4px;margin-top:4px">JAIPUR</div></div>
+    <div class="ev-card">
+      <h3 class="serif">Royal Wedding</h3>
+      <div style="font-size:.84rem;font-weight:700;color:#7d5724">14 FEBRUARY 2027 • 07:00 PM</div>
+      <div class="ev-pic" onclick="zoom('182824.jpg')"><img src="182824.jpg" alt="Wedding"></div>
+      <div style="font-weight:700;color:#781727">The Royal Palace Gardens</div>
+      <div style="font-size:.8rem;color:#6b4c3b">Jaipur, Rajasthan, India</div>
+      <a class="map-btn" href="https://maps.google.com/?q=Jaipur" target="_blank">📍 VIEW ON MAP</a>
+    </div>
+  </section>
+
+  <section style="padding-top:4px">
+    <h2 class="serif" style="font-size:1.85rem;font-style:italic;color:#781727;margin-bottom:14px">Kindly Respond</h2>
+    <form class="bp" onsubmit="sendRSVP(event)">
+      <div class="bp-top"><span>✈ Wedding Express</span><span>Boarding Pass</span></div>
+      <div class="bp-route">
+        <div><strong style="font-size:1.5rem;color:#781727">DEL</strong><br><small>Home</small></div>
+        <div style="font-size:1.3rem;color:#c99a3e">✈</div>
+        <div style="text-align:right"><strong style="font-size:1.5rem;color:#781727">JAI</strong><br><small>14 Feb 2027</small></div>
+      </div>
+      <div class="bp-form">
+        <div><label class="bp-lbl">Passenger Name *</label><input type="text" id="gName" placeholder="Apna Shubh Naam Likhein" required></div>
+        <div><label class="bp-lbl">Total Guests</label><select id="gCount"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4+ Family</option></select></div>
+        <div><label class="bp-lbl">Will You Join Us?</label>
+          <div class="pills">
+            <div class="pill active" id="pYes" onclick="pick('Joyfully Yes')">✓ Joyfully Yes</div>
+            <div class="pill" id="pNo" onclick="pick('Regretfully No')">✕ Regretfully No</div>
+          </div>
+        </div>
+        <div><label class="bp-lbl">Blessings</label><textarea id="gMsg" rows="2" placeholder="Dulha-Dulhan ke liye aashirwad likhein..."></textarea></div>
+        <button type="submit" class="wa-btn">📲 Send RSVP on WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="postcard">
+    <div class="post-in">
+      <h3 class="serif" style="font-size:1.8rem;font-style:italic;color:#781727">Thank You</h3>
+      <p style="font-size:.84rem;color:#5a3c2e;margin:6px 0 10px">For being part of our beautiful journey. Your love and blessings mean the world to us.</p>
+      <div class="serif" style="font-style:italic;color:#781727;font-size:1.2rem">With love,<br>Vihaan &amp; Anaya</div>
+      <div class="seal-row">
+        <div class="stamp"><span>JAIPUR</span><strong style="color:#781727">14·02·27</strong><span>INDIA</span></div>
+        <div class="wax serif">V&amp;A</div>
+      </div>
+      <small style="font-size:.7rem;color:#8c6b53">Digital Invite by AI IMAGES GENERATOR RG</small>
+    </div>
+  </div>
+</div>
+
+<script>
+function openGate(){document.getElementById('gateOverlay').classList.add('opened');try{startMusic()}catch(e){}petals(60)}
+const cols=['#ff4d6d','#ff8fa3','#ffb703','#ffd166','#e63946'];
+function petals(n){const layer=document.getElementById('petalLayer');for(let i=0;i<n;i++){setTimeout(()=>{const p=document.createElement('div');p.className='petal';const sz=Math.random()*10+9,dur=Math.random()*3+3.2;p.style.width=sz+'px';p.style.height=(sz*.78)+'px';p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];p.style.setProperty('--sway',(Math.random()*80-40)+'px');p.style.animationDuration=dur+'s';layer.appendChild(p);setTimeout(()=>p.remove(),dur*1000+200)},i*65)}}
+function zoom(s){document.getElementById('zoomImg').src=s;document.getElementById('zoomModal').classList.add('show');petals(15)}
+const cv=document.getElementById('heartCanvas'),cx=cv.getContext('2d');let draw=false,done=false;
+function heartPath(c,w,h){const t=h*.3;c.beginPath();c.moveTo(w/2,t);c.bezierCurveTo(w/2,0,0,0,0,t);c.bezierCurveTo(0,(h+t)/2,w/2,(h+t)/1.35,w/2,h);c.bezierCurveTo(w/2,(h+t)/1.35,w,(h+t)/2,w,t);c.bezierCurveTo(w,0,w/2,0,w/2,t);c.closePath()}
+(function(){cx.save();heartPath(cx,240,220);cx.clip();const g=cx.createLinearGradient(0,0,240,220);g.addColorStop(0,'#c7973b');g.addColorStop(.5,'#f4df9e');g.addColorStop(1,'#b68227');cx.fillStyle=g;cx.fillRect(0,0,240,220);cx.fillStyle='#5c101d';cx.font='bold 13px Georgia';cx.textAlign='center';cx.fillText('✨ SCRATCH HEART ✨',120,105);cx.restore();heartPath(cx,240,220);cx.strokeStyle='#c99a3e';cx.lineWidth=3;cx.stroke()})();
+function scratch(e){if(!draw||done)return;if(e.cancelable)e.preventDefault();const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;const x=(t.clientX-r.left)*(240/r.width),y=(t.clientY-r.top)*(220/r.height);cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(x,y,22,0,6.28);cx.fill();const d=cx.getImageData(0,0,240,220).data;let c=0;for(let i=3;i<d.length;i+=24)if(d[i]===0)c++;if(c/(d.length/24)>.65){done=true;cv.style.opacity='0';document.getElementById('scratchTxt').innerText='🎉 Save the Date: 14 February 2027!';petals(28)}}
+cv.onmousedown=()=>draw=true;cv.onmouseup=()=>draw=false;cv.onmousemove=scratch;cv.addEventListener('touchstart',e=>{draw=true;scratch(e)},{passive:false});cv.addEventListener('touchend',()=>draw=false);cv.addEventListener('touchmove',scratch,{passive:false});
+let ac=null,tm=null,on=false;
+function note(f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)}
+function startMusic(){if(on)return;ac=new(window.AudioContext||window.webkitAudioContext)();const ns=[261.6,329.6,392,523.2,392,329.6];let i=0;note(ns[0]);tm=setInterval(()=>{i=(i+1)%ns.length;note(ns[i])},850);on=true;document.getElementById('musicBtn').classList.add('spin')}
+function toggleMusic(){if(on){clearInterval(tm);on=false;document.getElementById('musicBtn').classList.remove('spin')}else startMusic()}
+const end=new Date('February 14, 2027 19:00:00').getTime();
+setInterval(()=>{const diff=end-Date.now();if(diff<=0)return;document.getElementById('d').innerText=String(Math.floor(diff/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor((diff/3600000)%24)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor((diff/60000)%60)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor((diff/1000)%60)).padStart(2,'0')},1000);
+let ans='Joyfully Yes';
+function pick(v){ans=v;document.getElementById('pYes').classList.toggle('active',v==='Joyfully Yes');document.getElementById('pNo').classList.toggle('active',v==='Regretfully No')}
+function sendRSVP(e){e.preventDefault();const n=document.getElementById('gName').value.trim(),c=document.getElementById('gCount').value,m=document.getElementById('gMsg').value.trim();window.open(`https://wa.me/919876543210?text=Namaste!%20Wedding%20RSVP:%0A*Name:*%20${n}%0A*Guests:*%20${c}%0A*Response:*%20${ans}%0A*Blessings:*%20${m||'Heartiest%20Congratulations!'}`,'_blank')}
+</script>
+</body>
+</html>
