@@ -146,6 +146,44 @@
       50% { transform: scale(1.06); }
     }
 
+    /* ================= FLOWER PETAL SHOWER ANIMATION ================= */
+    #petalLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9500;
+      overflow: hidden;
+    }
+
+    .flower-petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 150% 0 150% 0;
+      opacity: 0.92;
+      box-shadow: 0 2px 6px rgba(120, 23, 39, 0.2);
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg) rotateY(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate3d(var(--sway, 35px), 52vh, 0) rotate(190deg) rotateY(180deg);
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 35px) * -0.7), 108vh, 0) rotate(380deg) rotateY(360deg);
+        opacity: 0;
+      }
+    }
+
     /* ================= MUSIC TOGGLE BUTTON ================= */
     .music-btn {
       position: fixed;
@@ -174,7 +212,7 @@
       box-shadow: 0 0 30px rgba(120, 23, 39, 0.12);
     }
 
-    /* ================= HERO SECTION ================= */
+    /* ================= HERO SECTION & IMAGE ANIMATIONS ================= */
     .hero {
       background: linear-gradient(180deg, #fce8ec 0%, #fffaf3 100%);
       text-align: center;
@@ -199,14 +237,23 @@
     }
 
     .couple-arch {
-      width: 220px;
-      height: 270px;
+      width: 225px;
+      height: 275px;
       margin: 0 auto 18px;
       border-radius: 115px 115px 16px 16px;
       border: 3px solid var(--gold);
       padding: 6px;
       background: #fff;
-      box-shadow: 0 10px 24px rgba(120, 23, 39, 0.15);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(120, 23, 39, 0.18);
+      animation: royalGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes royalGlow {
+      0%, 100% { box-shadow: 0 10px 24px rgba(120, 23, 39, 0.16), 0 0 0 0 rgba(201, 154, 62, 0.25); }
+      50% { box-shadow: 0 14px 32px rgba(120, 23, 39, 0.28), 0 0 18px 4px rgba(201, 154, 62, 0.45); }
     }
 
     .couple-arch img {
@@ -216,6 +263,46 @@
       object-position: top center;
       border-radius: 107px 107px 10px 10px;
       display: block;
+      animation: gentleZoom 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+
+    /* Scroll Reveal & Golden Shine on Images */
+    .photo-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.9);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .photo-reveal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .photo-reveal.is-visible::after {
+      animation: goldShine 1.4s ease 0.3s forwards;
+    }
+
+    @keyframes goldShine {
+      to { left: 150%; }
     }
 
     .couple-title {
@@ -406,21 +493,29 @@
     /* ================= GALLERY SLIDER ================= */
     .gallery-scroll {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 8px;
+      padding: 6px 4px 12px;
     }
 
     .gallery-item {
       min-width: 240px;
-      height: 310px;
+      height: 315px;
       scroll-snap-align: center;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
+      border-radius: 16px;
+      border: 2.5px solid var(--gold);
       flex-shrink: 0;
       background: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(120, 23, 39, 0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gallery-item:active,
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 26px rgba(120, 23, 39, 0.24);
     }
 
     .gallery-item img {
@@ -429,6 +524,63 @@
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ================= FULLSCREEN PHOTO ZOOM MODAL ================= */
+    #photoModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 5, 10, 0.88);
+      z-index: 10005;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    #photoModal.active {
+      display: flex;
+      animation: fadeBg 0.3s ease;
+    }
+
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #photoModal img {
+      max-width: 94%;
+      max-height: 82vh;
+      border-radius: 16px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      animation: popZoom 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popZoom {
+      from { transform: scale(0.72); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--maroon);
+      color: var(--light-gold);
+      border: 2px solid var(--gold);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     /* ================= RSVP & BLESSINGS ================= */
@@ -496,6 +648,15 @@
 </head>
 <body>
 
+  <!-- FLOWER PETALS LAYER -->
+  <div id="petalLayer"></div>
+
+  <!-- PHOTO ZOOM LIGHTBOX MODAL -->
+  <div id="photoModal" onclick="closePhotoModal()">
+    <button class="close-modal" onclick="closePhotoModal()">✕</button>
+    <img id="modalImg" src="" alt="Couple Photo Zoom" />
+  </div>
+
   <!-- CHECKBOX TOGGLE FOR PURE CSS GATE -->
   <input type="checkbox" id="gateToggle" style="display:none;" />
 
@@ -510,7 +671,7 @@
     <div class="gate-center">
       <div class="gate-sub">Wedding Invitation</div>
       <div class="gate-names serif">Vihaan &amp; Anaya</div>
-      <label for="gateToggle" class="open-btn" onclick="try{startMusic();}catch(e){}">Tap to Open</label>
+      <label for="gateToggle" class="open-btn" onclick="handleCardOpen()">Tap to Open</label>
     </div>
   </div>
 
@@ -519,12 +680,12 @@
 
   <div class="wrapper">
 
-    <!-- HERO SECTION (MAIN COUPLE PHOTO: 182827.jpg) -->
+    <!-- HERO SECTION -->
     <div class="hero">
       <div class="mantra">॥ श्री गणेशाय नमः ॥</div>
       <div class="invite-line">Together with their families</div>
 
-      <div class="couple-arch">
+      <div class="couple-arch photo-reveal" onclick="showerPetals(30); openPhotoModal('182827.jpg')">
         <img src="182827.jpg" alt="Vihaan & Anaya" />
       </div>
 
@@ -608,197 +769,8 @@
       </div>
     </section>
 
-    <!-- COUPLE PHOTO GALLERY (182826.jpg, 182825.jpg, 182824.jpg) -->
+    <!-- COUPLE PHOTO GALLERY -->
     <section>
       <div class="sec-tag">Sweet Memories</div>
       <h2 class="sec-title serif">Our Moments</h2>
-      <div class="gallery-scroll">
-        <div class="gallery-item">
-          <img src="182826.jpg" alt="Wedding Moment 1" />
-        </div>
-        <div class="gallery-item">
-          <img src="182825.jpg" alt="Wedding Moment 2" />
-        </div>
-        <div class="gallery-item">
-          <img src="182824.jpg" alt="Wedding Moment 3" />
-        </div>
-      </div>
-    </section>
-
-    <!-- RSVP & BLESSINGS -->
-    <section class="rsvp-box">
-      <div class="sec-tag">Be Our Guest</div>
-      <h2 class="sec-title serif">RSVP &amp; Blessings</h2>
-
-      <form class="rsvp-form" onsubmit="sendWhatsAppRSVP(event)">
-        <input type="text" id="guestName" placeholder="Aapka Shubh Naam *" required />
-        <select id="guestCount">
-          <option value="1 Person">1 Guest</option>
-          <option value="2 Persons" selected>2 Guests</option>
-          <option value="3 Persons">3 Guests</option>
-          <option value="4+ Family">4+ Family Members</option>
-        </select>
-        <select id="attendStatus">
-          <option value="Zaroor Aayenge">🎉 Shaadi me Zaroor Aayenge</option>
-          <option value="Dil se Shubhkamnayein">💐 Dil se Shubhkamnayein</option>
-        </select>
-        <textarea id="blessingMsg" rows="3" placeholder="Dulha-Dulhan ke liye apna aashirwad ya message likhein..."></textarea>
-        <button type="submit" class="wa-btn">📲 Send RSVP on WhatsApp</button>
-      </form>
-
-      <div class="wishes-wall" id="wishesWall">
-        <div class="wish-item">
-          <strong>Sharma &amp; Verma Family:</strong> Aap sabhi ka sneh aur aashirwad hamare liye sabse bada uphaar hai. 🙏
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      With Love — Vihaan &amp; Anaya<br />
-      <small style="opacity:0.75;">Digital Invite Designed by AI IMAGES GENERATOR RG</small>
-    </footer>
-
-  </div>
-
-  <script>
-    let audioCtx = null;
-    let musicInterval = null;
-    let isPlaying = false;
-
-    function playSoftNote(freq) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.4);
-    }
-
-    function startMusic() {
-      if (isPlaying) return;
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
-      let idx = 0;
-      playSoftNote(notes[idx]);
-      musicInterval = setInterval(() => {
-        idx = (idx + 1) % notes.length;
-        playSoftNote(notes[idx]);
-      }, 900);
-      isPlaying = true;
-      document.getElementById('musicBtn').innerText = '🔊';
-    }
-
-    function toggleMusic() {
-      if (isPlaying) {
-        clearInterval(musicInterval);
-        isPlaying = false;
-        document.getElementById('musicBtn').innerText = '🔇';
-      } else {
-        startMusic();
-      }
-    }
-
-    const canvas = document.getElementById('scratchCanvas');
-    const ctx = canvas.getContext('2d');
-    let isDrawing = false;
-    let revealed = false;
-
-    function initScratch() {
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#c99a3e');
-      grad.addColorStop(0.5, '#f3e1b6');
-      grad.addColorStop(1, '#b8862d');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#5e111e';
-      ctx.font = 'bold 16px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('✨ SCRATCH HERE ✨', canvas.width / 2, 66);
-      ctx.font = '12px Arial, sans-serif';
-      ctx.fillText('Wedding Date Dekhne Ke Liye', canvas.width / 2, 90);
-    }
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    function scratch(e) {
-      if (!isDrawing || revealed) return;
-      if (e.cancelable) e.preventDefault();
-      const pos = getPos(e);
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
-      ctx.fill();
-      checkReveal();
-    }
-
-    function checkReveal() {
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let cleared = 0;
-      for (let i = 3; i < data.length; i += 16) {
-        if (data[i] === 0) cleared++;
-      }
-      if (cleared / (data.length / 16) > 0.42) {
-        revealed = true;
-        canvas.style.transition = 'opacity 0.5s';
-        canvas.style.opacity = '0';
-        setTimeout(() => canvas.remove(), 500);
-        document.getElementById('scratchStatus').innerText = '🎉 Save the Date: 14 February 2027!';
-      }
-    }
-
-    canvas.addEventListener('mousedown', () => isDrawing = true);
-    canvas.addEventListener('mouseup', () => isDrawing = false);
-    canvas.addEventListener('mousemove', scratch);
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
-    canvas.addEventListener('touchend', () => isDrawing = false);
-    canvas.addEventListener('touchmove', scratch, { passive: false });
-    initScratch();
-
-    const weddingDate = new Date('February 14, 2027 19:30:00').getTime();
-    setInterval(() => {
-      const now = new Date().getTime();
-      const diff = weddingDate - now;
-      if (diff <= 0) return;
-      document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-      document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-      document.getElementById('mins').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
-      document.getElementById('secs').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-    }, 1000);
-
-    function sendWhatsAppRSVP(e) {
-      e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const count = document.getElementById('guestCount').value;
-      const status = document.getElementById('attendStatus').value;
-      const msg = document.getElementById('blessingMsg').value.trim();
-
-      if (msg) {
-        const wall = document.getElementById('wishesWall');
-        const div = document.createElement('div');
-        div.className = 'wish-item';
-        div.innerHTML = `<strong>${name}:</strong> ${msg}`;
-        wall.prepend(div);
-      }
-
-      const hostPhone = '919876543210';
-      const text = `Namaste! Wedding RSVP:%0A*Name:* ${name}%0A*Guests:* ${count}%0A*Status:* ${status}%0A*Blessings:* ${msg || 'Heartiest Congratulations!'}`;
-      window.open(`https://wa.me/${hostPhone}?text=${text}`, '_blank');
-    }
-  </script>
-
-</body>
-</html>
+      <p style="font-size:0.8rem; color:#7a5a46; margi
